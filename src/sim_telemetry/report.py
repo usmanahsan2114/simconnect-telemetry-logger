@@ -52,7 +52,7 @@ def _svg_line_chart(
     target: float | None = None,
     tolerance: float | None = None,
 ) -> str:
-    width, height = 640, 210
+    width, height = 640, 180
     pad_l, pad_r, pad_t, pad_b = 54, 18, 28, 30
     plot_w = width - pad_l - pad_r
     plot_h = height - pad_t - pad_b
@@ -135,7 +135,8 @@ def write_html_report(
   <style>
     body {{ margin:0; padding:28px; background:#070a0d; color:#e6f0f8; font-family:system-ui,-apple-system,Segoe UI,sans-serif; }}
     .wrap {{ max-width:960px; margin:0 auto; }}
-    .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 24px; }}
+    .grid {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0 20px; }}
+    @media (max-width:640px) {{ .grid {{ grid-template-columns:repeat(2,minmax(0,1fr)); }} }}
     .card {{ background:#0e161f; border:1px solid #1e2d3b; border-radius:10px; padding:12px 14px; }}
     .lbl {{ font-size:12px; color:#8ba1b8; }}
     .val {{ font-size:20px; font-weight:700; margin-top:4px; font-family:monospace; }}
